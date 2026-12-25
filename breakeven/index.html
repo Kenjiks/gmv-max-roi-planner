@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GMV Max breakeven calculator</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Work out gross profit margin, TikTok Shop Malaysia fees, breakeven ROI and the most you can spend on GMV Max ads.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--soft:light-dark(#4a4a4a,#bdbdbd);--field:light-dark(#fff,#161616);--line:light-dark(#000,#8a8a8a);--blue:#016bfd;--num:light-dark(#016bfd,#5a9dff);--red:#f1204a;--loss:light-dark(#d3103a,#ff5c7c);--yellow:#fbeb35;--green:#3ddc84;--rule:light-dark(#d0d0d0,#3a3a3a);--mid:#8c8c8c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "TikTok Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.band>*{max-width:1160px;margin-inline:auto}
+.top{background:#fbeb35;color:#000;--ink:#000;--soft:#3a3600;--field:#fff;--line:#000;--num:#000;--loss:#c00a33;color-scheme:light}
+.dark{background:#000;color:#fff;--ink:#fff;--soft:#bdbdbd;--line:#8a8a8a;--rule:#3a3a3a;--num:#5a9dff;--loss:#ff5c7c;border-block:1px solid var(--rule)}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:800;margin:0 auto 20px}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;font-weight:800;margin:0 auto 6px}
+h3{font-size:18px;margin:0 0 12px}
+p{margin:0;max-width:68ch}.sub{color:var(--soft);margin:0 auto 22px}h2+.sub{max-width:1160px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+.in{display:flex;align-items:center;background:var(--field);border:1.5px solid var(--line);border-radius:4px}
+.in:focus-within{outline:3px solid var(--num);outline-offset:1px}
+.in span{padding:0 10px;color:var(--soft);font-size:15px}
+input[type=number]{flex:1;width:100%;height:46px;border:0;background:none;color:inherit;font:600 17px "TikTok Sans",system-ui,sans-serif;padding:0 10px;outline:0;appearance:textfield;-moz-appearance:textfield}
+input::-webkit-inner-spin-button{display:none}.in span+input{padding-left:0}
+select{width:100%;height:49px;padding:0 34px 0 10px;border:1.5px solid var(--line);border-radius:4px;background:var(--field);color:var(--ink);font:600 16px "TikTok Sans",system-ui,sans-serif;appearance:none;text-overflow:ellipsis}
+select:focus-visible{outline:3px solid var(--num);outline-offset:1px}.fields h3{grid-column:1/-1;margin:10px 0 -4px}.fields h3:first-child{margin-top:0}
+.lock{background:light-dark(#ececec,#2a2a2a);border-color:var(--rule)}.lock input{opacity:1;-webkit-text-fill-color:var(--ink);cursor:not-allowed}.lock input::placeholder{-webkit-text-fill-color:var(--soft);font-weight:400;font-size:15px}
+.card:has(#bars:empty),section:has(#tb:empty){display:none}
+.note{background:#fff;border:1.5px solid #000;border-radius:8px;padding:12px 16px;margin-bottom:24px;font-size:14px}.note p{max-width:none}.note p+p{margin-top:4px}
+.sel{position:relative}.sel::after{content:"";position:absolute;right:15px;bottom:21px;width:8px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}.card{border-radius:14px;border:1px solid var(--rule);padding:20px clamp(14px,3vw,28px);margin-top:28px}a{color:var(--num)}
+.hint{font-size:14px;color:var(--soft);margin-top:5px}.wide{grid-column:1/-1}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0}
+button{min-height:44px;padding:0 16px;font:600 15px "TikTok Sans",system-ui,sans-serif;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:4px;cursor:pointer}
+button:hover{background:var(--field)}button:focus-visible,.seg input:focus-visible+span{outline:3px solid var(--num);outline-offset:2px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+.figs b,.big{display:block;font-weight:800;line-height:1.05;font-size:clamp(28px,4.4vw,42px);color:var(--num)}
+.figs span{font-size:15px}.big{font-size:clamp(44px,8vw,76px)}
+.bad,.figs .bad{color:var(--loss)}
+.verdict{background:var(--blue);color:#fff;border-radius:14px;padding:20px clamp(16px,3vw,28px) 22px;margin-bottom:24px}.verdict .big{color:inherit}.verdict.win{background:var(--green);color:#033624}.verdict.lose{background:var(--red)}.verdict.lose p{font-weight:600}.verdict p{font-size:17px;margin-top:8px}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:600;font-size:15px;padding:0;margin-bottom:5px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:4px;overflow:hidden}
+.seg label{margin:0;cursor:pointer;position:relative}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0}
+.seg span{display:grid;place-items:center;text-align:center;min-height:52px;padding:4px 8px;font-size:14px;line-height:1.25}
+.seg input:checked+span{background:var(--blue);color:#fff}.seg input:focus-visible+span{outline-offset:-4px}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 5.6em;gap:12px;align-items:center;padding:5px 0;font-size:15px}
+.row b{text-align:right}.track{height:26px;position:relative}.track i{position:absolute;top:0;bottom:0;min-width:2px}
+.row.last{border-top:1.5px solid var(--line);margin-top:4px;padding-top:9px;font-weight:600}
+table{border-collapse:collapse;width:100%;margin-top:4px}th,td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--rule)}
+th{font-size:14px;font-weight:600;vertical-align:bottom}th:first-child,td:first-child{text-align:left}.mark td{font-weight:800;border-block:2px solid var(--ink)}
+.notes{color:var(--soft);font-size:15px}.notes p+p{margin-top:8px}
+@media(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,7.4em) minmax(0,1fr) 5em;gap:8px;font-size:14px}table{font-size:14px}}
+</style></head><body>
+<header class="band top" style="padding-bottom:0"><div class="note" role="note"><p lang="en"><b>Disclaimer:</b> This ROI calculator is a simulation tool for guidance only. All figures are illustrative estimates and do not constitute a commercial commitment or a guarantee of results.</p>
+<p lang="ms"><b>Penafian:</b> Kalkulator ROI ini ialah alat simulasi untuk tujuan panduan sahaja. Semua angka adalah anggaran ilustrasi dan tidak merupakan sebarang komitmen komersial atau jaminan hasil.</p></div>
+<h1>GMV Max breakeven calculator</h1>
+<div class="btns"><button id="clear" type="button">Clear all</button></div></header>
+
+<section class="band top"><h2>Gross profit margin</h2><p class="sub">Selling price minus cost of goods, before fees and ads.</p>
+<div class="two"><div class="fields">
+<div><label for="price">Selling price</label><div class="in"><span>RM</span><input id="price" type="number" min="0" step="any" inputmode="decimal"></div></div>
+<div><label for="cogs">Cost of goods</label><div class="in"><span>RM</span><input id="cogs" type="number" min="0" step="any" inputmode="decimal" placeholder="Unknown"></div></div>
+<p class="hint wide" id="cogsHint"></p></div>
+<div class="figs" aria-live="polite"><div><b id="gp"></b><span>Gross profit per unit</span></div><div><b id="gm"></b><span>Gross profit margin</span></div></div></div></section>
+
+<section class="band"><h2>How much can you spend on ads?</h2><p class="sub">Enter the campaign results for one period, such as the last 7 days, then pick your shop type to fill in the TikTok fees.</p>
+<div class="two"><div class="fields">
+<div><label for="spend">GMV Max ad spend</label><div class="in"><span>RM</span><input id="spend" type="number" min="0" step="any" inputmode="decimal"></div></div>
+<div><label for="gmv">GMV from ads</label><div class="in"><span>RM</span><input id="gmv" type="number" min="0" step="any" inputmode="decimal"></div></div>
+<div><label for="orders">Orders</label><div class="in"><input id="orders" type="number" min="0" step="1" inputmode="numeric"></div></div>
+<fieldset class="wide"><legend>Money earned per order</legend><div class="seg">
+<label><input type="radio" name="basis" id="bActual"><span id="tActual"></span></label>
+<label><input type="radio" name="basis" id="bPrice"><span id="tPrice"></span></label></div>
+<p class="hint" id="basisHint"></p></fieldset>
+<h3>Your shop</h3>
+<div class="sel wide"><label for="cat">Category</label><select id="cat"></select></div>
+<div class="sel wide"><label for="sub">Sub-category</label><select id="sub"></select></div>
+<div class="sel"><label for="type">Shop type</label><select id="type"><option value="0">Marketplace</option><option value="2">Mall</option></select></div>
+<div class="sel"><label for="bxp">BXP status</label><select id="bxp"><option value="0">BXP (opted in)</option><option value="1">Non-BXP</option></select></div>
+<h3>TikTok fees</h3>
+<div><label for="comm">Platform commission</label><div class="in lock"><input disabled id="comm" placeholder="Choose category" type="number" min="0" max="100" step="any" inputmode="decimal"><span>%</span></div></div>
+<div><label for="txn">SST Fee</label><div class="in lock"><input disabled id="txn" type="number" min="0" max="100" step="any" inputmode="decimal"><span>%</span></div></div>
+<div><label for="bfee">BXP fee</label><div class="in lock"><input disabled id="bfee" type="number" min="0" max="100" step="any" inputmode="decimal"><span>%</span></div></div>
+<div><label for="ship">Delivery fees</label><div class="in"><input id="ship" type="number" min="0" max="100" step="any" inputmode="decimal"><span>%</span></div></div>
+<div><label for="support">TikTok support fee</label><div class="in lock"><span>RM</span><input disabled id="support" type="number" min="0" step="any" inputmode="decimal"></div></div>
+<div><label for="other">Other cost per order</label><div class="in"><span>RM</span><input id="other" type="number" min="0" step="any" inputmode="decimal"></div></div>
+<p class="hint wide">Grey fees are locked. TikTok sets them, and they follow your shop choices above. The support fee is per order.</p></div>
+<div><div class="verdict" aria-live="polite"><h3 id="vt"></h3><b class="big" id="vn"></b><p id="vp"></p></div>
+<div class="figs" id="figs"></div><div class="card dark"><h3 id="barT"></h3><div id="bars"></div></div></div></div></section>
+
+<section class="band dark"><div><h3>If the product costs…</h3><table><thead><tr><th>Cost of goods</th><th>Max ads per order</th><th>Breakeven ROI</th><th>Profit or loss for period</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+
+<section class="band notes"><p>Maximum ads per order = money earned per order − platform and delivery fees − other cost − cost of goods. Breakeven ROI = money earned per order ÷ maximum ads per order.</p>
+<p>This assumes one unit per order, and charges percentage fees on the full order value. TikTok charges them on item price after your own discount, so the result is slightly off when GMV includes shipping or TikTok-funded discounts. Refunds, packaging, affiliate commission and tax on ads are not included unless you add them under other cost per order.</p>
+<p>Commission rates are TikTok Shop Malaysia's, for orders from 31 October 2026, read on 25 December 2026 from <a href="https://seller-my.tiktok.com/university/course?learning_id=7692879306114818&content_id=6907739532281602&lang=en">TikTok Shop Seller University</a>. Check there before you rely on a rate, as TikTok changes them.</p></section>
+
+<script>{
+// category > MP BXP, MP non-BXP, Mall BXP, Mall non-BXP > sub-categories
+const RATES=`Beauty & Personal Care>14.04 16.74 17.28 19.98>Bath & Body Care;Haircare & Styling;Skincare
+Beauty & Personal Care>13.5 16.2 16.74 19.44>Eye & Ear Care;Special Personal Care
+Beauty & Personal Care>9.4 12.1 12.64 15.34>Feminine Care
+Beauty & Personal Care>14.58 17.28 17.82 20.52>Fragrance;Hand & Foot Care;Makeup;Men's Care;Nail Care
+Beauty & Personal Care>9.5 12.2 12.74 15.44>Nasal & Oral Care
+Beauty & Personal Care>11.34 14.04 14.58 17.28>Personal Care Appliances
+Health>14.04 16.74 17.28 19.98>Alternative Medications & Treatments;Nutrition & Wellness;Sexual Wellness
+Health>9.5 12.2 12.74 15.44>Medical Supplies
+Health>8.86 11.56 12.1 14.8>OTC Medications & Treatments
+Automotive & Motorcycle>10.26 12.96 13.5 16.2>Auto Replacement Parts;Car Electronics;Car Exterior Accessories;Car Interior Accessories;Car Lights;Car Repair Tools;Car Washing & Maintenance;Motorcycle Accessories;Motorcycle Parts;Motorcycles;Quads, Motorhomes & Boats
+Computers & Office Equipment>10.26 12.96 13.5 16.2>Computer Accessories
+Computers & Office Equipment>8.64 11.34 11.88 14.58>Data Storage & Software;Desktop & Laptop Components;Network Components
+Computers & Office Equipment>7.34 10.04 10.58 13.28>Desktop Computers, Laptops & Tablets
+Computers & Office Equipment>9.72 12.42 12.96 15.66>Office Equipment;Office Stationery & Supplies
+Household Appliances>8.64 11.34 11.88 14.58>Commercial Appliances;Home Appliances;Kitchen Appliances;Large Home Appliances;Refurbished Household Appliances
+Phones & Electronics>10.48 13.18 13.72 16.42>Audio & Video
+Phones & Electronics>6.8 9.72 10.04 12.96>Cameras & Photography;Phones & Tablets;Tablet & Computer Accessories
+Phones & Electronics>11.12 13.5 14.36 16.74>Education Devices
+Phones & Electronics>8.64 11.34 11.88 14.58>Gaming & Consoles;Refurbished Electronics
+Phones & Electronics>10.26 12.96 13.5 16.2>Mobile Phone Accessories;Universal Accessories
+Phones & Electronics>8.42 11.12 11.66 14.36>Smart & Wearable Devices
+Textiles & Soft Furnishings>13.5 16.2 16.74 19.44>Bedding and Linens;Fabrics & Sewing Supplies;Household Textiles
+Fashion Accessories>13.5 15.99 16.74 19.23>Clothes Accessories;Costume Jewelry & Accessories;Eyewear;Fashion Watches & Accessories;Hair Accessories;Hair Extensions & Wigs
+Fashion Accessories>12.74 14.91 15.98 18.15>Dressmaking Fabrics;Wedding Accessories
+Jewelry Accessories & Derivatives>11.34 14.04 14.58 17.28>Amber;Artificial Gemstones;Diamond;Jade;Mellite;Natural Crystal;Non-natural Crystal;Pearl;Platinum, Carat Gold;Ruby, Sapphire & Emerald;Semiprecious Stones;Silver
+Jewelry Accessories & Derivatives>11.34 14.04 14.37 17.28>Gold
+Luggage & Bags>13.28 15.45 16.52 18.69>Bag Accessories;Functional Bags;Men's Bags;Women's Bags
+Luggage & Bags>11.66 14.58 14.9 17.82>Luggage & Travel Bags
+Menswear & Underwear>12.74 14.91 15.98 18.15>Men's Bottoms;Men's Sleepwear & Loungewear;Men's Special Occasion Clothing;Men's Suits & Sets;Men's Tops;Men's Underwear & Socks;Men's South Asian Clothing
+Muslim Fashion>12.74 14.91 15.98 18.15>Hijabs;Islamic Accessories;Islamic Sportswear;Kids' Islamic Clothing;Men's Islamic Clothing;Outerwear;Prayer Attire & Equipment;Umroh Equipment;Women's Islamic Clothing
+Pre-Owned>10.26 14.58 13.5 17.82>Bags;Fashion Accessories;Footwear;Luggage & Travel;Menswear;Watches;Womenswear;Pre-Loved Luggage & Bags;Sports Accessories
+Pre-Owned>8.1 10.8 11.34 14.04>Refurbished Phones & Electronics
+Pre-Owned>13.5 16.2 16.74 19.44>Collectible Trading Cards
+Pre-Owned>10.26 12.96 13.5 16.2>Books
+Shoes>13.5 15.99 16.74 19.23>Men's Shoes;Shoe Accessories;Women's Shoes
+Womenswear & Underwear>12.74 14.91 15.98 18.15>Women's Bottoms;Women's Dresses;Women's Sleepwear & Loungewear;Women's Special Clothing;Women's Suits & Sets;Women's Tops;Women's Underwear;Plus Size Women's Clothing;Women's South Asian Clothing
+Baby & Maternity>7.78 13.82 11.02 17.06>Baby Care & Health
+Baby & Maternity>11.34 14.04 14.58 17.28>Baby Clothing & Shoes;Baby Fashion Accessories;Baby Furniture;Baby Safety;Baby Toys;Baby Travel Gear;Maternity Supplies
+Baby & Maternity>9.72 12.42 12.96 15.66>Formula Milk & Baby Food
+Baby & Maternity>4.1 6.8 7.34 10.04>Nursing & Feeding
+Food & Beverages>0 0 0 0>Baking;Fresh & Frozen Food;Milk & Dairy;Staples & Cooking Essentials
+Food & Beverages>11.66 14.36 14.9 17.6>Drinks;Snacks;Feast of Sacrifice
+Food & Beverages>2.16 6.48 5.4 9.72>Pantry Food
+Food & Beverages>9.51 12.21 12.75 15.45>Beer, Wine & Spirits
+Kids' Fashion>13.5 15.99 16.74 19.23>Boys' Clothes;Boys' Footwear;Girls' Clothes;Girls' Footwear;Kids' Fashion Accessories
+Kids' Fashion>13.5 16.2 16.74 19.44>Kid's South Asian Clothing
+Pet Supplies>10.8 13.5 14.04 16.74>Bird Supplies;Dog & Cat Accessories;Dog & Cat Clothing;Dog & Cat Food;Dog & Cat Furniture;Dog & Cat Grooming;Dog & Cat Healthcare;Dog & Cat Litter;Farm Animal & Poultry Supplies;Fish & Aquatic Supplies;Reptile & Amphibian Supplies;Small Animal Supplies
+Toys & Hobbies>13.5 16.2 16.74 19.44>Classic & Novelty Toys;Dolls & Stuffed Toys;Educational Toys;DIY;Electric & Remote Control Toys;Games & Puzzles
+Toys & Hobbies>12.74 15.44 15.98 18.68>Sports & Outdoor Play
+Toys & Hobbies>10.26 12.96 13.5 16.2>Musical Instruments & Accessories
+Bookings & Vouchers>9.18 11.88 12.42 15.12>Physical Voucher
+Books, Magazines & Audio>10.26 12.96 13.5 16.2>Children's & Infants' Books;Economics & Management;Education & Schooling;Humanities & Social Sciences;Lifestyle & Hobbies;Literature & Art;Science & Technology
+Books, Magazines & Audio>10.8 13.5 14.04 16.74>Magazines & Newspapers
+Books, Magazines & Audio>11.34 14.04 14.58 17.28>Video & Music
+Collectibles>11.34 14.04 14.58 17.28>Collectible Coins & Money;Cultural Items;Entertainment;Sports Collectibles;Trading Cards & Accessories
+Furniture>11.34 14.04 14.58 17.28>Children's Furniture;Commercial Furniture;Indoor Furniture;Outdoor Furniture;Home Furniture
+Home Improvement>11.34 14.04 14.58 17.28>Bathroom Fixtures;Garden Supplies;Kitchen Fixtures;Lights & Lighting
+Home Improvement>10.26 12.96 13.5 16.2>Building Supplies;Electrical Equipment & Supplies
+Home Improvement>9.72 12.42 12.96 15.66>Security & Safety;Smart Home Systems;Solar & Wind Power
+Home Supplies>11.34 14.04 14.58 17.28>Bathroom Supplies;Festive & Party Supplies;Home Decor;Home Organizers;Laundry Tools & Accessories;Miscellaneous Home
+Home Supplies>13.5 16.2 16.74 19.44>Home Care Supplies
+Kitchenware>11.34 14.04 14.58 17.28>Bakeware;Bar & Wine Utensils;Barbecue;Cookware;Cutlery & Tableware;Drinkware;Kitchen Knives;Kitchen Utensils & Gadgets;Tea & Coffeeware
+Sports & Outdoor>11.34 14.04 14.58 17.28>Ball Sports;Camping & Hiking;Fan Shop;Fitness;Leisure & Outdoor Recreation Equipment;Sports & Outdoor Accessories
+Sports & Outdoor>12.74 15.44 15.98 18.68>Sport & Outdoor Clothing;Sports Footwear;Swimwear, Surfwear & Wetsuits;Water Sports;Winter Sports
+Tools & Hardware>11.34 14.04 14.58 17.28>Garden Tools;Hand Tools;Hardware;Measuring Tools;Power Tools;Pumps & Plumbing;Soldering Equipment;Tool Organizers
+Virtual Products>12.42 15.12 13.82 18.36>Telecommunications
+Virtual Products>9.18 13.5 12.42 16.74>Voucher`;
+const R={};for(const l of RATES.split('\n')){const[c,r,s]=l.split('>');for(const x of s.split(';'))(R[c]??={})[x]=r.split(' ').map(Number)}
+const $=i=>document.getElementById(i),ids=['price','cogs','spend','gmv','orders','other','cat','sub','type','bxp','comm','txn','bfee','ship','support'];
+const blank={price:'',cogs:'',spend:'',gmv:'',orders:'',other:0,cat:'',sub:'',type:'0',bxp:'0',comm:'',txn:3.78,bfee:4.86,ship:1,support:.5};
+const KEY='gmvmax-breakeven-2',OLD='gmvmax-breakeven-1';
+const opts=(el,list,first)=>{el.replaceChildren(new Option(first,''),...list.map(x=>new Option(x,x)))};
+opts($('cat'),Object.keys(R).sort(),'Choose a category');
+const subs=()=>opts($('sub'),Object.keys(R[$('cat').value]||{}).sort(),$('cat').value?'Choose a sub-category':'Choose a category first');subs();
+const rate=()=>{$('txn').value=3.78;$('support').value='0.50';$('bfee').value=$('bxp').value==='0'?4.86:0;const r=R[$('cat').value]?.[$('sub').value];$('comm').value=r?r[+$('type').value+ +$('bxp').value]:''};
+const num=i=>{const v=$(i).value;return v===''||!isFinite(v)?null:Math.max(0,+v)};
+const f=(x,d)=>Math.abs(x).toLocaleString('en-MY',{minimumFractionDigits:d,maximumFractionDigits:d});
+const rm=(x,d=2)=>(+x.toFixed(d)<0?'−':'')+'RM'+f(x,d);
+const put=(id,t,bad)=>{$(id).textContent=t;$(id).classList.toggle('bad',!!bad)};
+function draw(){
+ const price=num('price'),cogs=num('cogs'),spend=num('spend'),gmv=num('gmv'),orders=num('orders'),other=num('other')||0,comm=(num('comm')||0)/100,txn=(num('txn')||0)/100,bfee=(num('bfee')||0)/100,support=num('support')||0,ship=(num('ship')||0)/100;
+ // Part 1
+ const g=price!=null&&cogs!=null?price-cogs:null;
+ put('gp',g==null?'–':rm(g),g<0);put('gm',g==null||!price?'–':(g/price*100).toFixed(1)+'%',g<0);
+ // Part 2
+ const actual=gmv&&orders?gmv/orders:null,useP=$('bPrice').checked||!actual,rev=useP?price:actual;
+ $('tActual').textContent=actual?'Actual average, '+rm(actual):'Actual average (needs GMV and orders)';
+ $('tPrice').textContent=price?'Full selling price, '+rm(price):'Full selling price';
+ $('basisHint').textContent=!actual?'Using the selling price until you enter GMV and orders.':useP?'What if every order earned the full selling price, with the same ad spend per order.':price&&actual<price*.99?`GMV ÷ orders is ${rm(price-actual)} below the selling price, so discounts or vouchers may be lowering what each order earns.`:'GMV ÷ orders, from your campaign results.';
+ const cpo=orders&&spend!=null?spend/orders:null;
+ if(!rev){put('vt','Most you can spend on ads per order');put('vn','–');$('vp').textContent='Enter a selling price, or GMV and orders, to start.';$('figs').innerHTML=$('bars').innerHTML=$('tb').innerHTML='';$('barT').textContent='';$('vt').parentNode.className='verdict';$('cogsHint').textContent='Enter both to see your margin.';return}
+ const net=rev*(1-comm-txn-bfee-ship)-support-other,be=cpo!=null?net-cpo:null,max=cogs!=null?net-cogs:null,tot=orders?rev*orders:null;
+ const pl=c=>(net-c-cpo)*orders,flat=x=>Math.abs(x)<tot*.002;
+ $('cogsHint').textContent=cogs!=null?'':be>0?`Don't know the cost yet? Part two works backwards: at your current ad spend you break even at ${rm(be)}.`:'Enter the cost of goods to see your margin.';
+ let F=[],mood='';
+ if(cogs==null){
+  put('vt',be==null?'Left per order after fees, for product and ads':'Breakeven cost of goods at current ad spend');
+  put('vn',rm(be==null?net:be),(be==null?net:be)<=0);
+  $('vp').textContent=be==null?'Add the cost of goods to see your maximum ad spend.':be<=0?'Fees and ads already use up the whole order value, so this campaign loses money at any product cost.':'If the product costs less than this, the campaign made a profit. If it costs more, it made a loss.';
+  F=be==null?[]:[[rm(cpo),'Ad spend per order now'],[spend?(rev/cpo).toFixed(2):'–',useP&&actual?'ROI at full selling price':'Current ROI'],[rm(net),'Left after fees, for product and ads'],[rm(net*orders,0),'Ad spend limit for the period before any product cost']];
+ }else{
+  put('vt',orders?'Most you can spend on ads in this period':'Most you can spend on ads per order');
+  put('vn',max<=0?'RM0':orders?rm(max*orders,0):rm(max),max<=0);
+  let t;
+  if(max<=0)mood='lose',t='Fees and product cost already use up the order value, so there is no room for ads at this price.';
+  else if(cpo==null)t='Spend less than this and you make a profit. Spend more and you make a loss.';
+  else{const p=pl(cogs);mood=flat(p)?'':p>0?'win':'lose';t=flat(p)?'You are at breakeven now.':p>0?`You made about ${rm(p,0)} profit. You could spend that much more on ads, for the same sales, before making a loss.`:`You lost about ${rm(-p,0)}. Ad spend was over the limit by that amount.`}
+  $('vp').textContent=t;
+  F=[[max>0?rm(max):'RM0','Maximum ads per order',max<=0],[max>0?(rev/max).toFixed(2):'None','Breakeven ROI',max<=0]];
+  if(cpo!=null)F.push([rm(cpo),'Ad spend per order now',cpo>max],[spend?(rev/cpo).toFixed(2):'–',useP&&actual?'ROI at full selling price':'Current ROI',cpo>max]);
+ }
+ $('vt').parentNode.className='verdict '+mood;
+ if(num('comm')==null)$('vp').textContent+=' Commission is not counted yet. Choose your category to include it.';
+ $('figs').innerHTML=F.map(([a,b,c])=>`<div><b class="${c?'bad':''}">${a}</b><span>${b}</span></div>`).join('');
+ // breakdown
+ const L=[['Commission',rev*comm],['SST Fee',rev*txn],['BXP fee',rev*bfee],['TikTok support fee',support],['Delivery fees',rev*ship],['Other cost',other]].filter(x=>x[1]).map(x=>[...x,'--yellow']);
+ if(cpo!=null)L.push(['Ads',cpo,'--blue']);if(cogs!=null)L.push(['Cost of goods',cogs,'--mid']);
+ const left=rev-L.reduce((s,x)=>s+x[1],0),W=Math.max(rev,rev-left),bar=(s,w,c)=>`<div class="track"><i style="left:${s/W*100}%;width:${w/W*100}%;background:var(${c})"></i></div>`;
+ let at=rev,h=`<div class="row"><span>Order value</span>${bar(0,rev,'--ink')}<b>${rm(rev)}</b></div>`;
+ const low=Math.min(0,left);
+ for(const[n,v,c]of L){at-=v;h+=`<div class="row"><span>${n}</span>${bar(at-low,v,c)}<b>−${rm(v)}</b></div>`}
+ if(low<0)h=h.replace('left:0%',`left:${-low/W*100}%`);
+ h+=`<div class="row last"><span>${cogs==null?(cpo==null?'Left for product and ads':'Left for product'):cpo==null?'Left for ads':left<0?'Loss':'Profit'}</span>${bar(0,Math.abs(left),left<0?'--red':'--green')}<b class="${left<0?'bad':''}">${rm(left)}</b></div>`;
+ $('bars').innerHTML=h;$('barT').textContent=`Where each ${rm(rev)} order goes`;
+ // scenarios
+ const c0=be>0?be:net*.6,S=net>0?[.35,.6,.8,1,1.2,1.4].map(k=>k===1&&be>0?be:Math.max(.5,Math.round(c0*k*2)/2)).filter((x,i,a)=>x<net&&a.indexOf(x)===i).sort((a,b)=>a-b):[];
+ $('tb').innerHTML=S.map(c=>{const m=net-c,p=cpo!=null?pl(c):null,z=p!=null&&flat(p);return`<tr class="${c===be?'mark':''}"><td>${rm(c)}</td><td>${rm(m)}</td><td>${(rev/m).toFixed(2)}</td><td class="${p<0&&!z?'bad':''}">${p==null?'–':z?'Breakeven':(p>0?'+':'')+rm(p,0)}</td></tr>`}).join('');
+}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:ids.map(i=>$(i).value),p:$('bPrice').checked}))}catch{}};
+const set=(o,p)=>{ids.forEach(i=>{$(i).value=o[i];if(i==='cat')subs()});rate();$(p?'bPrice':'bActual').checked=true;draw()};
+let s=null;try{s=JSON.parse(localStorage.getItem(KEY));
+ if(!s){const o=JSON.parse(localStorage.getItem(OLD));if(o?.v?.length===8)s={v:ids.map((i,k)=>k<6?o.v[k]:blank[i]),p:o.p}}}catch{}
+set(s?.v?.length===ids.length?Object.fromEntries(ids.map((i,k)=>[i,s.v[k]])):blank,s?.p);
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='cat')subs();if(/^(cat|sub|type|bxp)$/.test(i))rate();draw();save()});
+$('clear').onclick=()=>{set(blank);save();$('price').focus()};
+}</script>
+</body></html>
