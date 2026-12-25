@@ -50,7 +50,7 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:600;font-size:15px;paddi
 .row.last{border-top:1.5px solid var(--line);margin-top:4px;padding-top:9px;font-weight:600}
 table{border-collapse:collapse;width:100%;margin-top:4px}th,td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--rule)}
 th{font-size:14px;font-weight:600;vertical-align:bottom}th:first-child,td:first-child{text-align:left}.mark td{font-weight:800;border-block:2px solid var(--ink)}
-.notes{color:var(--soft);font-size:15px}.notes p+p{margin-top:8px}
+.notes{color:var(--soft);font-size:15px}.notes h2{color:var(--ink);margin-bottom:14px}.notes ol{margin-block:0;padding-left:1.5em}.notes li{padding-left:4px;max-width:90ch}.notes li+li{margin-top:8px}
 @media(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,7.4em) minmax(0,1fr) 5em;gap:8px;font-size:14px}table{font-size:13px}th{font-size:13px}th,td{padding:10px 3px}}
 </style></head><body>
 <header class="band top" style="padding-bottom:0"><div class="note" role="note"><p lang="en"><b>Disclaimer:</b> This ROI calculator is a simulation tool for guidance only. All figures are illustrative estimates and do not constitute a commercial commitment or a guarantee of results.</p>
@@ -82,11 +82,13 @@ th{font-size:14px;font-weight:600;vertical-align:bottom}th:first-child,td:first-
 <div class="sel"><label for="bxp">BXP status</label><select id="bxp"><option value="0">BXP (opted in)</option><option value="1">Non-BXP</option></select></div>
 <h3>TikTok fees</h3>
 <div><label for="comm">Platform commission</label><div class="in lock"><input disabled id="comm" placeholder="Choose category" type="number" min="0" max="100" step="any" inputmode="decimal"><span>%</span></div></div>
-<div><label for="txn">SST Fee</label><div class="in lock"><input disabled id="txn" type="number" min="0" max="100" step="any" inputmode="decimal"><span>%</span></div></div>
+<div><label for="txn">Transaction fee</label><div class="in lock"><input disabled id="txn" type="number" min="0" max="100" step="any" inputmode="decimal"><span>%</span></div></div>
+<p class="hint wide">Transaction fee of 3.78% is for non-TikTok PayLater (BNPL) orders. For orders using BNPL, the transaction fee is 4.86%.</p>
 <div><label for="bfee">BXP fee</label><div class="in lock"><input disabled id="bfee" type="number" min="0" max="100" step="any" inputmode="decimal"><span>%</span></div></div>
 <div><label for="support">TikTok support fee</label><div class="in lock"><span>RM</span><input disabled id="support" type="number" min="0" step="any" inputmode="decimal"></div></div>
-<div><label for="ship">Delivery fees</label><div class="in"><input id="ship" type="number" min="0" max="100" step="any" inputmode="decimal"><span>%</span></div></div>
+<div><label for="shipfee">Shipping Fees</label><div class="in"><span>RM</span><input id="shipfee" type="number" min="0" step="any" inputmode="decimal"></div></div>
 <div><label for="cancel">Cancelled &amp; returned orders</label><div class="in"><input id="cancel" type="number" min="0" max="100" step="any" inputmode="decimal"><span>%</span></div></div>
+<p class="hint wide">Shipping Fees are per order. The standard shipping fee to Klang Valley is RM4.60 for items below 1kg. See <a href="https://seller-my.tiktok.com/university/course?learning_id=7692879306114818&content_id=7753788005828354">TikTok's standard shipping rates</a>. Enter only the part you pay, not what the buyer or TikTok covers.</p>
 <div><label for="other">Other cost per order</label><div class="in"><span>RM</span><input id="other" type="number" min="0" step="any" inputmode="decimal"></div></div>
 <p class="hint wide">Grey fees are locked and already include SST. The support fee is per order. Cancelled &amp; returned orders earn nothing, but your GMV Max and affiliate costs are still spent. Leave it at 0 if your GMV and orders already exclude them.</p></div>
 <div><div class="verdict" aria-live="polite"><h3 id="vt"></h3><b class="big" id="vn"></b><p id="vp"></p></div>
@@ -94,10 +96,12 @@ th{font-size:14px;font-weight:600;vertical-align:bottom}th:first-child,td:first-
 
 <section class="band dark"><div><h3>If the product costs…</h3><table><thead><tr><th>Cost of goods</th><th>Max Net Cost per order</th><th>Break&shy;even ROI</th><th>Max lost orders</th><th>Profit or loss</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 
-<section class="band notes"><p>Highest Net Cost per order = (money earned per order − fees − other cost − cost of goods) × share of orders completed − affiliate cost per order. Breakeven ROI = money earned per order ÷ highest Net Cost per order.</p>
-<p>Cancelled and returned orders are treated the same: no income, all TikTok fees given back and the product back in stock. A real return can cost more, because you may pay shipping both ways, lose the support fee or be unable to resell the product.</p>
-<p>This assumes one unit per order, and charges percentage fees on the full order value. TikTok charges them on item price after your own discount, so the result is slightly off when GMV includes shipping or TikTok-funded discounts. Add packaging under other cost per order.</p>
-<p>Commission rates are TikTok Shop Malaysia's, for orders from 31 October 2026, read on 25 December 2026 from <a href="https://seller-my.tiktok.com/university/course?learning_id=7692879306114818&content_id=6907739532281602&lang=en">TikTok Shop Seller University</a>. Check there before you rely on a rate, as TikTok changes them.</p></section>
+<section class="band notes"><h2>Notes</h2><ol>
+<li>Highest Net Cost per order = (money earned per order − fees − other cost − cost of goods) × share of orders completed − affiliate cost per order. Breakeven ROI = money earned per order ÷ highest Net Cost per order.</li>
+<li>Cancelled and returned orders are treated the same: no income, all TikTok fees given back, no Shipping Fees and the product back in stock. A real return can cost more, because you may pay shipping both ways, lose the support fee or be unable to resell the product.</li>
+<li>This assumes one unit per order, and charges percentage fees on the full order value. TikTok charges them on item price after your own discount, so the result is slightly off when GMV includes shipping or TikTok-funded discounts. Add packaging under other cost per order.</li>
+<li>Commission rates are TikTok Shop Malaysia's, for orders from 31 October 2026, read on 25 December 2026 from <a href="https://seller-my.tiktok.com/university/course?learning_id=7692879306114818&content_id=6907739532281602&lang=en">TikTok Shop Seller University</a>. Check there before you rely on a rate, as TikTok changes them.</li>
+</ol></section>
 
 <script>{
 // category > MP BXP, MP non-BXP, Mall BXP, Mall non-BXP > sub-categories
@@ -169,9 +173,9 @@ Tools & Hardware>11.34 14.04 14.58 17.28>Garden Tools;Hand Tools;Hardware;Measur
 Virtual Products>12.42 15.12 13.82 18.36>Telecommunications
 Virtual Products>9.18 13.5 12.42 16.74>Voucher`;
 const R={};for(const l of RATES.split('\n')){const[c,r,s]=l.split('>');for(const x of s.split(';'))(R[c]??={})[x]=r.split(' ').map(Number)}
-const $=i=>document.getElementById(i),ids=['price','cogs','spend','gmv','orders','other','cat','sub','type','bxp','comm','txn','bfee','ship','support','cancel','affc'];
-const blank={price:'',cogs:'',spend:'',gmv:'',orders:'',other:0,cat:'',sub:'',type:'0',bxp:'0',comm:'',txn:3.78,bfee:4.86,ship:1,support:.54,cancel:0,affc:''};
-const KEY='gmvmax-breakeven-3',PREV='gmvmax-breakeven-2',OLD='gmvmax-breakeven-1';
+const $=i=>document.getElementById(i),ids=['price','cogs','spend','gmv','orders','other','cat','sub','type','bxp','comm','txn','bfee','shipfee','support','cancel','affc'];
+const blank={price:'',cogs:'',spend:'',gmv:'',orders:'',other:0,cat:'',sub:'',type:'0',bxp:'0',comm:'',txn:3.78,bfee:4.86,shipfee:'',support:.54,cancel:0,affc:''};
+const KEY='gmvmax-breakeven-4',V3='gmvmax-breakeven-3',PREV='gmvmax-breakeven-2',OLD='gmvmax-breakeven-1';
 const opts=(el,list,first)=>{el.replaceChildren(new Option(first,''),...list.map(x=>new Option(x,x)))};
 opts($('cat'),Object.keys(R).sort(),'Choose a category');
 const subs=()=>opts($('sub'),Object.keys(R[$('cat').value]||{}).sort(),$('cat').value?'Choose a sub-category':'Choose a category first');subs();
@@ -181,7 +185,7 @@ const f=(x,d)=>Math.abs(x).toLocaleString('en-MY',{minimumFractionDigits:d,maxim
 const rm=(x,d=2)=>(+x.toFixed(d)<0?'−':'')+'RM'+f(x,d);
 const put=(id,t,bad)=>{$(id).textContent=t;$(id).classList.toggle('bad',!!bad)};
 function draw(){
- const price=num('price'),cogs=num('cogs'),spend=num('spend'),gmv=num('gmv'),orders=num('orders'),other=num('other')||0,comm=(num('comm')||0)/100,txn=(num('txn')||0)/100,bfee=(num('bfee')||0)/100,support=num('support')||0,ship=(num('ship')||0)/100,q=1-Math.min(100,num('cancel')||0)/100; // q = share of orders kept (not cancelled or returned)
+ const price=num('price'),cogs=num('cogs'),spend=num('spend'),gmv=num('gmv'),orders=num('orders'),other=num('other')||0,comm=(num('comm')||0)/100,txn=(num('txn')||0)/100,bfee=(num('bfee')||0)/100,support=num('support')||0,ship=num('shipfee')||0,q=1-Math.min(100,num('cancel')||0)/100; // q = share of orders kept (not cancelled or returned)
  const affc=num('affc')||0,a=orders?affc/orders:0; // a = affiliate cost per order
  // Part 1
  const g=price!=null&&cogs!=null?price-cogs:null;
@@ -193,7 +197,7 @@ function draw(){
  $('basisHint').textContent=!actual?'Using the selling price until you enter GMV and orders.':useP?'What if every order earned the full selling price, with the same ad spend per order.':price&&actual<price*.99?`GMV ÷ orders is ${rm(price-actual)} below the selling price, so discounts or vouchers may be lowering what each order earns.`:'GMV ÷ orders, from your campaign results.';
  const cpo=orders&&spend!=null?spend/orders:null;
  if(!rev){put('vt','Most you can spend on GMV Max per order');put('vn','–');$('vp').textContent='Enter a selling price, or GMV and orders, to start.';$('figs').innerHTML=$('bars').innerHTML=$('tb').innerHTML='';$('barT').textContent='';$('vt').parentNode.className='verdict';$('cogsHint').textContent='Enter both to see your margin.';return}
- const net=rev*(1-comm-txn-bfee-ship)-support-other,cost=cpo==null?null:cpo+a,be=cost==null?null:q?net-cost/q:-1,max=cogs!=null?(net-cogs)*q-a:null,tot=orders?rev*orders:null;
+ const net=rev*(1-comm-txn-bfee)-ship-support-other,cost=cpo==null?null:cpo+a,be=cost==null?null:q?net-cost/q:-1,max=cogs!=null?(net-cogs)*q-a:null,tot=orders?rev*orders:null;
  const pl=c=>((net-c)*q-cost)*orders,top=c=>net-c>0?1-cost/(net-c):-1,pc=x=>x<=0?'0%':(Math.floor(x*1000+1e-6)/10).toFixed(1)+'%',flat=x=>Math.abs(x)<tot*.002;
  $('cogsHint').textContent=cogs!=null?'':be>0?`Don't know the cost yet? Part two works backwards: at your current costs you break even at ${rm(be)}.`:'Enter the cost of goods to see your margin.';
  let F=[],mood='';
@@ -219,7 +223,7 @@ function draw(){
  if(num('comm')==null)$('vp').textContent+=' Commission is not counted yet. Choose your category to include it.';
  $('figs').innerHTML=F.map(([a,b,c])=>`<div><b class="${c?'bad':''}">${a}</b><span>${b}</span></div>`).join('');
  // breakdown
- const L=[['Commission',rev*comm],['SST Fee',rev*txn],['BXP fee',rev*bfee],['TikTok support fee',support],['Delivery fees',rev*ship],['Other cost',other]].filter(x=>x[1]).map(x=>[x[0],x[1]*q,'--yellow']);if(q<1)L.unshift(['Cancelled & returned',rev*(1-q),'--red']);
+ const L=[['Commission',rev*comm],['Transaction fee',rev*txn],['BXP fee',rev*bfee],['TikTok support fee',support],['Shipping Fees',ship],['Other cost',other]].filter(x=>x[1]).map(x=>[x[0],x[1]*q,'--yellow']);if(q<1)L.unshift(['Cancelled & returned',rev*(1-q),'--red']);
  if(cpo!=null)L.push(['GMV Max',cpo,'--blue']);if(a)L.push(['Affiliate cost',a,'--blue']);if(cogs!=null)L.push(['Cost of goods',cogs*q,'--mid']);
  const left=rev-L.reduce((s,x)=>s+x[1],0),W=Math.max(rev,rev-left),bar=(s,w,c)=>`<div class="track"><i style="left:${s/W*100}%;width:${w/W*100}%;background:var(${c})"></i></div>`;
  let at=rev,h=`<div class="row"><span>Order value</span>${bar(0,rev,'--ink')}<b>${rm(rev)}</b></div>`;
@@ -235,7 +239,8 @@ function draw(){
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:ids.map(i=>$(i).value),p:$('bPrice').checked}))}catch{}};
 const set=(o,p)=>{ids.forEach(i=>{$(i).value=o[i];if(i==='cat')subs()});rate();$(p?'bPrice':'bActual').checked=true;draw()};
 let s=null;try{s=JSON.parse(localStorage.getItem(KEY));
- if(!s){s=JSON.parse(localStorage.getItem(PREV));if(s?.v)s.v=s.v.slice(0,16)}
+ if(!s){s=JSON.parse(localStorage.getItem(V3));if(!s){s=JSON.parse(localStorage.getItem(PREV));if(s?.v)s.v=s.v.slice(0,16)}
+  if(s?.v)s.v[13]=''} // older saves hold a delivery % here, not RM
  if(!s){const o=JSON.parse(localStorage.getItem(OLD));if(o?.v?.length===8)s={v:ids.map((i,k)=>k<6?o.v[k]:blank[i]),p:o.p}}}catch{}
 set(s?.v?.length>=15?Object.fromEntries(ids.map((i,k)=>[i,s.v[k]??blank[i]])):blank,s?.p);
 document.addEventListener('input',e=>{const i=e.target.id;if(i==='cat')subs();if(/^(cat|sub|type|bxp)$/.test(i))rate();draw();save()});
