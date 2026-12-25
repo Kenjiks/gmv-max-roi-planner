@@ -83,14 +83,13 @@ th{font-size:14px;font-weight:600;vertical-align:bottom}th:first-child,td:first-
 <h3>TikTok fees</h3>
 <div><label for="comm">Platform commission</label><div class="in lock"><input disabled id="comm" placeholder="Choose category" type="number" min="0" max="100" step="any" inputmode="decimal"><span>%</span></div></div>
 <div><label for="txn">Transaction fee</label><div class="in lock"><input disabled id="txn" type="number" min="0" max="100" step="any" inputmode="decimal"><span>%</span></div></div>
-<p class="hint wide">Transaction fee of 3.78% is for non-TikTok PayLater (BNPL) orders. For orders using BNPL, the transaction fee is 4.86%.</p>
 <div><label for="bfee">BXP fee</label><div class="in lock"><input disabled id="bfee" type="number" min="0" max="100" step="any" inputmode="decimal"><span>%</span></div></div>
 <div><label for="support">TikTok support fee</label><div class="in lock"><span>RM</span><input disabled id="support" type="number" min="0" step="any" inputmode="decimal"></div></div>
 <div><label for="shipfee">Shipping Fees</label><div class="in"><span>RM</span><input id="shipfee" type="number" min="0" step="any" inputmode="decimal"></div></div>
 <div><label for="cancel">Cancelled &amp; returned orders</label><div class="in"><input id="cancel" type="number" min="0" max="100" step="any" inputmode="decimal"><span>%</span></div></div>
-<p class="hint wide">Shipping Fees are per order. The standard shipping fee to Klang Valley is RM4.60 for items below 1kg. See <a href="https://seller-my.tiktok.com/university/course?learning_id=7692879306114818&content_id=7753788005828354">TikTok's standard shipping rates</a>. Enter only the part you pay, not what the buyer or TikTok covers.</p>
+<p class="hint wide">Shipping Fees are per order, and only the part you pay. See note 6.</p>
 <div><label for="other">Other cost per order</label><div class="in"><span>RM</span><input id="other" type="number" min="0" step="any" inputmode="decimal"></div></div>
-<p class="hint wide">Grey fees are locked and already include SST. The support fee is per order. Cancelled &amp; returned orders earn nothing, but your GMV Max and affiliate costs are still spent. Leave it at 0 if your GMV and orders already exclude them.</p></div>
+<p class="hint wide">Grey fees are locked and already include SST. For the transaction fee, see note 5. The support fee is per order. Cancelled &amp; returned orders earn nothing, but your GMV Max and affiliate costs are still spent. Leave it at 0 if your GMV and orders already exclude them.</p></div>
 <div><div class="verdict" aria-live="polite"><h3 id="vt"></h3><b class="big" id="vn"></b><p id="vp"></p></div>
 <div class="figs" id="figs"></div><div class="card dark"><h3 id="barT"></h3><div id="bars"></div></div></div></div></section>
 
@@ -101,6 +100,8 @@ th{font-size:14px;font-weight:600;vertical-align:bottom}th:first-child,td:first-
 <li>Cancelled and returned orders are treated the same: no income, all TikTok fees given back, no Shipping Fees and the product back in stock. A real return can cost more, because you may pay shipping both ways, lose the support fee or be unable to resell the product.</li>
 <li>This assumes one unit per order, and charges percentage fees on the full order value. TikTok charges them on item price after your own discount, so the result is slightly off when GMV includes shipping or TikTok-funded discounts. Add packaging under other cost per order.</li>
 <li>Commission rates are TikTok Shop Malaysia's, for orders from 31 October 2026, read on 25 December 2026 from <a href="https://seller-my.tiktok.com/university/course?learning_id=7692879306114818&content_id=6907739532281602&lang=en">TikTok Shop Seller University</a>. Check there before you rely on a rate, as TikTok changes them.</li>
+<li>Transaction fee of 3.78% is for non-TikTok Pay Later (BNPL) orders. For orders using BNPL, transaction fee is 4.86%.</li>
+<li>The standard shipping fee to Klang Valley is RM4.60 for items below 1kg. See <a href="https://seller-my.tiktok.com/university/course?learning_id=7692879306114818&content_id=7753788005828354">TikTok's standard shipping rates</a>. Enter only the part you pay, not what the buyer or TikTok covers.</li>
 </ol></section>
 
 <script>{
