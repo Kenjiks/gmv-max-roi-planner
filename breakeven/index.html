@@ -51,7 +51,7 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:600;font-size:15px;paddi
 table{border-collapse:collapse;width:100%;margin-top:4px}th,td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--rule)}
 th{font-size:14px;font-weight:600;vertical-align:bottom}th:first-child,td:first-child{text-align:left}.mark td{font-weight:800;border-block:2px solid var(--ink)}
 .notes{color:var(--soft);font-size:15px}.notes p+p{margin-top:8px}
-@media(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,7.4em) minmax(0,1fr) 5em;gap:8px;font-size:14px}table{font-size:14px}}
+@media(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,7.4em) minmax(0,1fr) 5em;gap:8px;font-size:14px}table{font-size:13px}th{font-size:13px}th,td{padding:10px 3px}}
 </style></head><body>
 <header class="band top" style="padding-bottom:0"><div class="note" role="note"><p lang="en"><b>Disclaimer:</b> This ROI calculator is a simulation tool for guidance only. All figures are illustrative estimates and do not constitute a commercial commitment or a guarantee of results.</p>
 <p lang="ms"><b>Penafian:</b> Kalkulator ROI ini ialah alat simulasi untuk tujuan panduan sahaja. Semua angka adalah anggaran ilustrasi dan tidak merupakan sebarang komitmen komersial atau jaminan hasil.</p></div>
@@ -67,7 +67,8 @@ th{font-size:14px;font-weight:600;vertical-align:bottom}th:first-child,td:first-
 
 <section class="band"><h2>How much can you spend on ads?</h2><p class="sub">Enter the campaign results for one period, such as the last 7 days, then pick your shop type to fill in the TikTok fees.</p>
 <div class="two"><div class="fields">
-<div><label for="spend">GMV Max ad spend</label><div class="in"><span>RM</span><input id="spend" type="number" min="0" step="any" inputmode="decimal"></div></div>
+<div><label for="spend">GMV Max Net Cost</label><div class="in"><span>RM</span><input id="spend" type="number" min="0" step="any" inputmode="decimal"></div></div>
+<div><label for="affc">Cost (Affiliate)</label><div class="in"><span>RM</span><input id="affc" type="number" min="0" step="any" inputmode="decimal"></div></div>
 <div><label for="gmv">GMV from ads</label><div class="in"><span>RM</span><input id="gmv" type="number" min="0" step="any" inputmode="decimal"></div></div>
 <div><label for="orders">Orders</label><div class="in"><input id="orders" type="number" min="0" step="1" inputmode="numeric"></div></div>
 <fieldset class="wide"><legend>Money earned per order</legend><div class="seg">
@@ -83,17 +84,19 @@ th{font-size:14px;font-weight:600;vertical-align:bottom}th:first-child,td:first-
 <div><label for="comm">Platform commission</label><div class="in lock"><input disabled id="comm" placeholder="Choose category" type="number" min="0" max="100" step="any" inputmode="decimal"><span>%</span></div></div>
 <div><label for="txn">SST Fee</label><div class="in lock"><input disabled id="txn" type="number" min="0" max="100" step="any" inputmode="decimal"><span>%</span></div></div>
 <div><label for="bfee">BXP fee</label><div class="in lock"><input disabled id="bfee" type="number" min="0" max="100" step="any" inputmode="decimal"><span>%</span></div></div>
-<div><label for="ship">Delivery fees</label><div class="in"><input id="ship" type="number" min="0" max="100" step="any" inputmode="decimal"><span>%</span></div></div>
 <div><label for="support">TikTok support fee</label><div class="in lock"><span>RM</span><input disabled id="support" type="number" min="0" step="any" inputmode="decimal"></div></div>
+<div><label for="ship">Delivery fees</label><div class="in"><input id="ship" type="number" min="0" max="100" step="any" inputmode="decimal"><span>%</span></div></div>
+<div><label for="cancel">Cancelled &amp; returned orders</label><div class="in"><input id="cancel" type="number" min="0" max="100" step="any" inputmode="decimal"><span>%</span></div></div>
 <div><label for="other">Other cost per order</label><div class="in"><span>RM</span><input id="other" type="number" min="0" step="any" inputmode="decimal"></div></div>
-<p class="hint wide">Grey fees are locked. TikTok sets them, and they follow your shop choices above. The support fee is per order.</p></div>
+<p class="hint wide">Grey fees are locked and already include SST. The support fee is per order. Cancelled &amp; returned orders earn nothing, but your GMV Max and affiliate costs are still spent. Leave it at 0 if your GMV and orders already exclude them.</p></div>
 <div><div class="verdict" aria-live="polite"><h3 id="vt"></h3><b class="big" id="vn"></b><p id="vp"></p></div>
 <div class="figs" id="figs"></div><div class="card dark"><h3 id="barT"></h3><div id="bars"></div></div></div></div></section>
 
-<section class="band dark"><div><h3>If the product costs…</h3><table><thead><tr><th>Cost of goods</th><th>Max ads per order</th><th>Breakeven ROI</th><th>Profit or loss for period</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+<section class="band dark"><div><h3>If the product costs…</h3><table><thead><tr><th>Cost of goods</th><th>Max Net Cost per order</th><th>Break&shy;even ROI</th><th>Max lost orders</th><th>Profit or loss</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 
-<section class="band notes"><p>Maximum ads per order = money earned per order − platform and delivery fees − other cost − cost of goods. Breakeven ROI = money earned per order ÷ maximum ads per order.</p>
-<p>This assumes one unit per order, and charges percentage fees on the full order value. TikTok charges them on item price after your own discount, so the result is slightly off when GMV includes shipping or TikTok-funded discounts. Refunds, packaging, affiliate commission and tax on ads are not included unless you add them under other cost per order.</p>
+<section class="band notes"><p>Highest Net Cost per order = (money earned per order − fees − other cost − cost of goods) × share of orders completed − affiliate cost per order. Breakeven ROI = money earned per order ÷ highest Net Cost per order.</p>
+<p>Cancelled and returned orders are treated the same: no income, all TikTok fees given back and the product back in stock. A real return can cost more, because you may pay shipping both ways, lose the support fee or be unable to resell the product.</p>
+<p>This assumes one unit per order, and charges percentage fees on the full order value. TikTok charges them on item price after your own discount, so the result is slightly off when GMV includes shipping or TikTok-funded discounts. Add packaging under other cost per order.</p>
 <p>Commission rates are TikTok Shop Malaysia's, for orders from 31 October 2026, read on 25 December 2026 from <a href="https://seller-my.tiktok.com/university/course?learning_id=7692879306114818&content_id=6907739532281602&lang=en">TikTok Shop Seller University</a>. Check there before you rely on a rate, as TikTok changes them.</p></section>
 
 <script>{
@@ -166,19 +169,20 @@ Tools & Hardware>11.34 14.04 14.58 17.28>Garden Tools;Hand Tools;Hardware;Measur
 Virtual Products>12.42 15.12 13.82 18.36>Telecommunications
 Virtual Products>9.18 13.5 12.42 16.74>Voucher`;
 const R={};for(const l of RATES.split('\n')){const[c,r,s]=l.split('>');for(const x of s.split(';'))(R[c]??={})[x]=r.split(' ').map(Number)}
-const $=i=>document.getElementById(i),ids=['price','cogs','spend','gmv','orders','other','cat','sub','type','bxp','comm','txn','bfee','ship','support'];
-const blank={price:'',cogs:'',spend:'',gmv:'',orders:'',other:0,cat:'',sub:'',type:'0',bxp:'0',comm:'',txn:3.78,bfee:4.86,ship:1,support:.5};
-const KEY='gmvmax-breakeven-2',OLD='gmvmax-breakeven-1';
+const $=i=>document.getElementById(i),ids=['price','cogs','spend','gmv','orders','other','cat','sub','type','bxp','comm','txn','bfee','ship','support','cancel','affc'];
+const blank={price:'',cogs:'',spend:'',gmv:'',orders:'',other:0,cat:'',sub:'',type:'0',bxp:'0',comm:'',txn:3.78,bfee:4.86,ship:1,support:.54,cancel:0,affc:''};
+const KEY='gmvmax-breakeven-3',PREV='gmvmax-breakeven-2',OLD='gmvmax-breakeven-1';
 const opts=(el,list,first)=>{el.replaceChildren(new Option(first,''),...list.map(x=>new Option(x,x)))};
 opts($('cat'),Object.keys(R).sort(),'Choose a category');
 const subs=()=>opts($('sub'),Object.keys(R[$('cat').value]||{}).sort(),$('cat').value?'Choose a sub-category':'Choose a category first');subs();
-const rate=()=>{$('txn').value=3.78;$('support').value='0.50';$('bfee').value=$('bxp').value==='0'?4.86:0;const r=R[$('cat').value]?.[$('sub').value];$('comm').value=r?r[+$('type').value+ +$('bxp').value]:''};
+const rate=()=>{$('txn').value=3.78;$('support').value='0.54';$('bfee').value=$('bxp').value==='0'?4.86:0;const r=R[$('cat').value]?.[$('sub').value];$('comm').value=r?r[+$('type').value+ +$('bxp').value]:''};
 const num=i=>{const v=$(i).value;return v===''||!isFinite(v)?null:Math.max(0,+v)};
 const f=(x,d)=>Math.abs(x).toLocaleString('en-MY',{minimumFractionDigits:d,maximumFractionDigits:d});
 const rm=(x,d=2)=>(+x.toFixed(d)<0?'−':'')+'RM'+f(x,d);
 const put=(id,t,bad)=>{$(id).textContent=t;$(id).classList.toggle('bad',!!bad)};
 function draw(){
- const price=num('price'),cogs=num('cogs'),spend=num('spend'),gmv=num('gmv'),orders=num('orders'),other=num('other')||0,comm=(num('comm')||0)/100,txn=(num('txn')||0)/100,bfee=(num('bfee')||0)/100,support=num('support')||0,ship=(num('ship')||0)/100;
+ const price=num('price'),cogs=num('cogs'),spend=num('spend'),gmv=num('gmv'),orders=num('orders'),other=num('other')||0,comm=(num('comm')||0)/100,txn=(num('txn')||0)/100,bfee=(num('bfee')||0)/100,support=num('support')||0,ship=(num('ship')||0)/100,q=1-Math.min(100,num('cancel')||0)/100; // q = share of orders kept (not cancelled or returned)
+ const affc=num('affc')||0,a=orders?affc/orders:0; // a = affiliate cost per order
  // Part 1
  const g=price!=null&&cogs!=null?price-cogs:null;
  put('gp',g==null?'–':rm(g),g<0);put('gm',g==null||!price?'–':(g/price*100).toFixed(1)+'%',g<0);
@@ -188,49 +192,52 @@ function draw(){
  $('tPrice').textContent=price?'Full selling price, '+rm(price):'Full selling price';
  $('basisHint').textContent=!actual?'Using the selling price until you enter GMV and orders.':useP?'What if every order earned the full selling price, with the same ad spend per order.':price&&actual<price*.99?`GMV ÷ orders is ${rm(price-actual)} below the selling price, so discounts or vouchers may be lowering what each order earns.`:'GMV ÷ orders, from your campaign results.';
  const cpo=orders&&spend!=null?spend/orders:null;
- if(!rev){put('vt','Most you can spend on ads per order');put('vn','–');$('vp').textContent='Enter a selling price, or GMV and orders, to start.';$('figs').innerHTML=$('bars').innerHTML=$('tb').innerHTML='';$('barT').textContent='';$('vt').parentNode.className='verdict';$('cogsHint').textContent='Enter both to see your margin.';return}
- const net=rev*(1-comm-txn-bfee-ship)-support-other,be=cpo!=null?net-cpo:null,max=cogs!=null?net-cogs:null,tot=orders?rev*orders:null;
- const pl=c=>(net-c-cpo)*orders,flat=x=>Math.abs(x)<tot*.002;
- $('cogsHint').textContent=cogs!=null?'':be>0?`Don't know the cost yet? Part two works backwards: at your current ad spend you break even at ${rm(be)}.`:'Enter the cost of goods to see your margin.';
+ if(!rev){put('vt','Most you can spend on GMV Max per order');put('vn','–');$('vp').textContent='Enter a selling price, or GMV and orders, to start.';$('figs').innerHTML=$('bars').innerHTML=$('tb').innerHTML='';$('barT').textContent='';$('vt').parentNode.className='verdict';$('cogsHint').textContent='Enter both to see your margin.';return}
+ const net=rev*(1-comm-txn-bfee-ship)-support-other,cost=cpo==null?null:cpo+a,be=cost==null?null:q?net-cost/q:-1,max=cogs!=null?(net-cogs)*q-a:null,tot=orders?rev*orders:null;
+ const pl=c=>((net-c)*q-cost)*orders,top=c=>net-c>0?1-cost/(net-c):-1,pc=x=>x<=0?'0%':(Math.floor(x*1000+1e-6)/10).toFixed(1)+'%',flat=x=>Math.abs(x)<tot*.002;
+ $('cogsHint').textContent=cogs!=null?'':be>0?`Don't know the cost yet? Part two works backwards: at your current costs you break even at ${rm(be)}.`:'Enter the cost of goods to see your margin.';
  let F=[],mood='';
  if(cogs==null){
-  put('vt',be==null?'Left per order after fees, for product and ads':'Breakeven cost of goods at current ad spend');
-  put('vn',rm(be==null?net:be),(be==null?net:be)<=0);
-  $('vp').textContent=be==null?'Add the cost of goods to see your maximum ad spend.':be<=0?'Fees and ads already use up the whole order value, so this campaign loses money at any product cost.':'If the product costs less than this, the campaign made a profit. If it costs more, it made a loss.';
-  F=be==null?[]:[[rm(cpo),'Ad spend per order now'],[spend?(rev/cpo).toFixed(2):'–',useP&&actual?'ROI at full selling price':'Current ROI'],[rm(net),'Left after fees, for product and ads'],[rm(net*orders,0),'Ad spend limit for the period before any product cost']];
+  put('vt',be==null?'Left per order after fees, for product and ads':'Breakeven cost of goods at current costs');
+  put('vn',(be??net)<=0?'None':rm(be??net),(be??net)<=0);if((be??net)<=0)mood='lose';
+  $('vp').textContent=be==null?'Add the cost of goods to see your maximum ad spend.':be<=0?'Fees, ads and lost orders already use up the whole order value, so this campaign loses money at any product cost.':'If the product costs less than this, the campaign made a profit. If it costs more, it made a loss.';
+  F=be==null?[]:[[rm(cpo),'Net Cost per order now'],[spend?(rev/cpo).toFixed(2):'–',useP&&actual?'ROI at full selling price':'Current ROI'],[rm(net),q<1?'Left after fees per completed order':'Left after fees, for product and ads'],[rm(Math.max(0,(net*q-a)*orders),0),'GMV Max limit for the period before any product cost']];
  }else{
-  put('vt',orders?'Most you can spend on ads in this period':'Most you can spend on ads per order');
+  put('vt',orders?'Most you can spend on GMV Max in this period':'Most you can spend on GMV Max per order');
   put('vn',max<=0?'RM0':orders?rm(max*orders,0):rm(max),max<=0);
   let t;
-  if(max<=0)mood='lose',t='Fees and product cost already use up the order value, so there is no room for ads at this price.';
+  if(!q)mood='lose',t='Every order is cancelled or returned, so nothing is earned and all costs are lost.';
+  else if(max<=0)mood='lose',t=`Fees, product cost${a?', affiliate cost':''}${q<1?' and lost orders':''} already use up the order value, so there is no room for GMV Max.`;
   else if(cpo==null)t='Spend less than this and you make a profit. Spend more and you make a loss.';
-  else{const p=pl(cogs);mood=flat(p)?'':p>0?'win':'lose';t=flat(p)?'You are at breakeven now.':p>0?`You made about ${rm(p,0)} profit. You could spend that much more on ads, for the same sales, before making a loss.`:`You lost about ${rm(-p,0)}. Ad spend was over the limit by that amount.`}
+  else{const p=pl(cogs);mood=flat(p)?'':p>0?'win':'lose';t=flat(p)?'You are at breakeven now.':p>0?`You made about ${rm(p,0)} profit. You could spend that much more on GMV Max, for the same sales, before making a loss.`:`You lost about ${rm(-p,0)}. GMV Max Net Cost was over the limit by that amount.`}
   $('vp').textContent=t;
-  F=[[max>0?rm(max):'RM0','Maximum ads per order',max<=0],[max>0?(rev/max).toFixed(2):'None','Breakeven ROI',max<=0]];
-  if(cpo!=null)F.push([rm(cpo),'Ad spend per order now',cpo>max],[spend?(rev/cpo).toFixed(2):'–',useP&&actual?'ROI at full selling price':'Current ROI',cpo>max]);
+  F=[[max>0?rm(max):'RM0','Highest Net Cost per order',max<=0],[max>0?(rev/max).toFixed(2):'None','Breakeven ROI',max<=0]];
+  if(cpo!=null)F.push([rm(cpo),'Net Cost per order now',cpo>max],[spend?(rev/cpo).toFixed(2):'–',useP&&actual?'ROI at full selling price':'Current ROI',cpo>max],[pc(top(cogs)),'Highest cancelled & returned rate before a loss',top(cogs)<=0||top(cogs)<1-q-1e-9]);
  }
  $('vt').parentNode.className='verdict '+mood;
+ if(affc&&!orders)$('vp').textContent+=' Enter orders to count the affiliate cost.';
  if(num('comm')==null)$('vp').textContent+=' Commission is not counted yet. Choose your category to include it.';
  $('figs').innerHTML=F.map(([a,b,c])=>`<div><b class="${c?'bad':''}">${a}</b><span>${b}</span></div>`).join('');
  // breakdown
- const L=[['Commission',rev*comm],['SST Fee',rev*txn],['BXP fee',rev*bfee],['TikTok support fee',support],['Delivery fees',rev*ship],['Other cost',other]].filter(x=>x[1]).map(x=>[...x,'--yellow']);
- if(cpo!=null)L.push(['Ads',cpo,'--blue']);if(cogs!=null)L.push(['Cost of goods',cogs,'--mid']);
+ const L=[['Commission',rev*comm],['SST Fee',rev*txn],['BXP fee',rev*bfee],['TikTok support fee',support],['Delivery fees',rev*ship],['Other cost',other]].filter(x=>x[1]).map(x=>[x[0],x[1]*q,'--yellow']);if(q<1)L.unshift(['Cancelled & returned',rev*(1-q),'--red']);
+ if(cpo!=null)L.push(['GMV Max',cpo,'--blue']);if(a)L.push(['Affiliate cost',a,'--blue']);if(cogs!=null)L.push(['Cost of goods',cogs*q,'--mid']);
  const left=rev-L.reduce((s,x)=>s+x[1],0),W=Math.max(rev,rev-left),bar=(s,w,c)=>`<div class="track"><i style="left:${s/W*100}%;width:${w/W*100}%;background:var(${c})"></i></div>`;
  let at=rev,h=`<div class="row"><span>Order value</span>${bar(0,rev,'--ink')}<b>${rm(rev)}</b></div>`;
  const low=Math.min(0,left);
  for(const[n,v,c]of L){at-=v;h+=`<div class="row"><span>${n}</span>${bar(at-low,v,c)}<b>−${rm(v)}</b></div>`}
  if(low<0)h=h.replace('left:0%',`left:${-low/W*100}%`);
- h+=`<div class="row last"><span>${cogs==null?(cpo==null?'Left for product and ads':'Left for product'):cpo==null?'Left for ads':left<0?'Loss':'Profit'}</span>${bar(0,Math.abs(left),left<0?'--red':'--green')}<b class="${left<0?'bad':''}">${rm(left)}</b></div>`;
- $('bars').innerHTML=h;$('barT').textContent=`Where each ${rm(rev)} order goes`;
+ h+=`<div class="row last"><span>${cogs==null?(cpo==null?'Left for product and ads':q<1?'Left for product, averaged':'Left for product'):cpo==null?'Left for ads':left<0?'Loss':'Profit'}</span>${bar(0,Math.abs(left),left<0?'--red':'--green')}<b class="${left<0?'bad':''}">${rm(left)}</b></div>`;
+ $('bars').innerHTML=h;$('barT').textContent=`Where each ${rm(rev)} order goes${q<1?', on average':''}`;
  // scenarios
  const c0=be>0?be:net*.6,S=net>0?[.35,.6,.8,1,1.2,1.4].map(k=>k===1&&be>0?be:Math.max(.5,Math.round(c0*k*2)/2)).filter((x,i,a)=>x<net&&a.indexOf(x)===i).sort((a,b)=>a-b):[];
- $('tb').innerHTML=S.map(c=>{const m=net-c,p=cpo!=null?pl(c):null,z=p!=null&&flat(p);return`<tr class="${c===be?'mark':''}"><td>${rm(c)}</td><td>${rm(m)}</td><td>${(rev/m).toFixed(2)}</td><td class="${p<0&&!z?'bad':''}">${p==null?'–':z?'Breakeven':(p>0?'+':'')+rm(p,0)}</td></tr>`}).join('');
+ $('tb').innerHTML=S.map(c=>{const m=(net-c)*q-a,p=cpo!=null?pl(c):null,z=p!=null&&flat(p);return`<tr class="${c===be?'mark':''}"><td>${rm(c)}</td><td>${m>0?rm(m):'RM0'}</td><td>${m>0?(rev/m).toFixed(2):'None'}</td><td>${cpo==null?'–':pc(top(c))}</td><td class="${p<0&&!z?'bad':''}">${p==null?'–':z?'Breakeven':(p>0?'+':'')+rm(p,0)}</td></tr>`}).join('');
 }
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:ids.map(i=>$(i).value),p:$('bPrice').checked}))}catch{}};
 const set=(o,p)=>{ids.forEach(i=>{$(i).value=o[i];if(i==='cat')subs()});rate();$(p?'bPrice':'bActual').checked=true;draw()};
 let s=null;try{s=JSON.parse(localStorage.getItem(KEY));
+ if(!s){s=JSON.parse(localStorage.getItem(PREV));if(s?.v)s.v=s.v.slice(0,16)}
  if(!s){const o=JSON.parse(localStorage.getItem(OLD));if(o?.v?.length===8)s={v:ids.map((i,k)=>k<6?o.v[k]:blank[i]),p:o.p}}}catch{}
-set(s?.v?.length===ids.length?Object.fromEntries(ids.map((i,k)=>[i,s.v[k]])):blank,s?.p);
+set(s?.v?.length>=15?Object.fromEntries(ids.map((i,k)=>[i,s.v[k]??blank[i]])):blank,s?.p);
 document.addEventListener('input',e=>{const i=e.target.id;if(i==='cat')subs();if(/^(cat|sub|type|bxp)$/.test(i))rate();draw();save()});
 $('clear').onclick=()=>{set(blank);save();$('price').focus()};
 }</script>
