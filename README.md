@@ -23,3 +23,7 @@ Spend = GMV ÷ ROI, so profit peaks at some ROI and then falls as delivery dries
 - Margin before ads `m = (1 − refund%) × (1 − fees% − COGS% − affiliate%) − shipping% − packaging per order / AOV`
 - Break-even ROI `= 1 / m`
 - Net profit `= GMV × m − ad spend − fixed costs`, with ad spend `= GMV / ROI`
+
+## GMV Max breakeven calculator
+
+[`breakeven/index.html`](https://kenjiks.github.io/gmv-max-roi-planner/breakeven/) is a simpler companion page. Enter a selling price and cost of goods to get the gross profit margin, then campaign results and shop type to get the maximum ad spend, the breakeven ROI and the breakeven cost of goods after TikTok Shop Malaysia fees.
